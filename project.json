@@ -1,0 +1,29 @@
+{
+  "overview": "A premium, professional website for Prasad CA Works — a chartered accountancy firm. Features all 54 CA services across 8 categories, advanced financial calculators, Stripe payment for consultation booking, real client testimonials system with admin moderation, and a Big-4-quality design with deep charcoal, white, and teal accent colors.",
+  "features": [
+    "54 CA services in 8 categories with icons and benefits",
+    "Stripe payment for ₹149 General Guidance Consultation",
+    "Service-specific free consultation booking",
+    "6+ advanced financial calculators with charts",
+    "Real client feedback form with auto-display in testimonials",
+    "Admin panel with Internet Identity login for testimonial moderation",
+    "Fully mobile responsive with animated hamburger menu",
+    "Deep charcoal, white, and teal professional design",
+    "FAQ page with search and category filtering",
+    "Document checklist, compliance calendar, and blog pages",
+    "Contact form with backend integration",
+    "Floating WhatsApp and back-to-top buttons"
+  ],
+  "category": "business",
+  "tags": [
+    "ca-firm",
+    "chartered-accountancy",
+    "financial-services",
+    "stripe-payment",
+    "testimonials",
+    "calculators",
+    "professional",
+    "india"
+  ],
+  "last_updated": "2026-04-09T13:46:56.759Z"
+}

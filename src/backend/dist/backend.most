@@ -1,0 +1,110 @@
+// Version: 3.0.0
+type Booking__628731632 =
+  {
+    consultantName : Text;
+    consultationType : ConsultationType__514305523;
+    createdAt : Int;
+    email : Text;
+    id : Nat;
+    name : Text;
+    paymentStatus : PaymentStatus__619471249;
+    phone : Text;
+    preferredDate : Text;
+    preferredTime : Text;
+    queryDescription : Text;
+    serviceCategory : Text;
+    status : Text
+  };
+type ConsultationType__514305523 = {#generalGuidance; #serviceSpecific};
+type ContactLead__445503622 =
+  {
+    createdAt : Int;
+    email : Text;
+    id : Nat;
+    message : Text;
+    name : Text;
+    phone : Text;
+    subject : Text
+  };
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type OldBooking__221110599 =
+  {
+    consultantName : Text;
+    createdAt : Int;
+    email : Text;
+    id : Nat;
+    name : Text;
+    phone : Text;
+    preferredDate : Text;
+    preferredTime : Text;
+    queryDescription : Text;
+    serviceCategory : Text;
+    status : Text
+  };
+type PaymentStatus__299084309 = {#na; #paid; #pending};
+type PaymentStatus__619471249 = {#na; #paid; #pending};
+type StripeSession__786883905 =
+  {
+    amount : Nat;
+    bookingId : Nat;
+    checkoutUrl : Text;
+    createdAt : Int;
+    currency : Text;
+    sessionId : Text;
+    status : PaymentStatus__299084309
+  };
+type Testimonial__450159592 =
+  {
+    company : Text;
+    createdAt : Int;
+    feedback : Text;
+    id : Nat;
+    industry : Text;
+    isApproved : Bool;
+    name : Text;
+    rating : ?Nat
+  };
+actor ({
+  in bookings : List__415060402<OldBooking__221110599>;
+  in leads : List__415060402<ContactLead__445503622>;
+  in nextBookingId : {var value : Nat};
+  in nextLeadId : {var value : Nat}
+}, {
+  stable adminPrincipal : {var value : Text};
+  stable bookings :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Booking__628731632]];
+      var elementIndex : Nat__490723111
+    };
+  stable leads :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ContactLead__445503622]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextBookingId : {var value : Nat};
+  stable nextLeadId : {var value : Nat};
+  stable nextSessionId : {var value : Nat};
+  stable nextTestimonialId : {var value : Nat};
+  stable stripeSessions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?StripeSession__786883905]];
+      var elementIndex : Nat__490723111
+    };
+  stable testimonials :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Testimonial__450159592]];
+      var elementIndex : Nat__490723111
+    }
+}) ;

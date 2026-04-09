@@ -1,0 +1,82 @@
+type Testimonial = 
+ record {
+   company: text;
+   createdAt: int;
+   feedback: text;
+   id: nat;
+   industry: text;
+   isApproved: bool;
+   name: text;
+   rating: opt nat;
+ };
+type StripeSession = 
+ record {
+   amount: nat;
+   bookingId: nat;
+   checkoutUrl: text;
+   createdAt: int;
+   currency: text;
+   sessionId: text;
+   status: PaymentStatus;
+ };
+type PaymentStatus = 
+ variant {
+   na;
+   paid;
+   pending;
+ };
+type ContactLead = 
+ record {
+   createdAt: int;
+   email: text;
+   id: nat;
+   message: text;
+   name: text;
+   phone: text;
+   subject: text;
+ };
+type ConsultationType = 
+ variant {
+   generalGuidance;
+   serviceSpecific;
+ };
+type Booking = 
+ record {
+   consultantName: text;
+   consultationType: ConsultationType;
+   createdAt: int;
+   email: text;
+   id: nat;
+   name: text;
+   paymentStatus: PaymentStatus;
+   phone: text;
+   preferredDate: text;
+   preferredTime: text;
+   queryDescription: text;
+   serviceCategory: text;
+   status: text;
+ };
+service : {
+  adminApproveTestimonial: (id: nat) -> (bool);
+  adminDeleteTestimonial: (id: nat) -> (bool);
+  adminGetAllTestimonials: () -> (vec Testimonial);
+  createConsultationCheckout: (bookingId: nat) -> (text);
+  getApprovedTestimonials: () -> (vec Testimonial) query;
+  getBookings: () -> (vec Booking) query;
+  getContactLeads: () -> (vec ContactLead) query;
+  getPaymentStatus: (bookingId: nat) -> (opt PaymentStatus) query;
+  getStripeSession: (bookingId: nat) -> (opt StripeSession) query;
+  setAdminPrincipal: (newAdmin: text) -> ();
+  submitBooking: (name: text, email: text, phone: text, serviceCategory:
+   text, preferredDate: text, preferredTime: text, consultantName: text,
+   queryDescription: text) -> (nat);
+  submitContactLead: (name: text, email: text, phone: text, subject: 
+   text, message: text) -> (nat);
+  submitGeneralGuidanceBooking: (name: text, email: text, phone: text,
+   preferredDate: text, preferredTime: text, queryDescription: text) -> (
+   nat);
+  submitTestimonial: (name: text, company: text, industry: text, feedback:
+   text, rating: opt nat) -> (nat);
+  updateStripeSession: (sessionId: text, paid: bool) -> (bool);
+  verifyConsultationPayment: (sessionId: text) -> (PaymentStatus);
+}
